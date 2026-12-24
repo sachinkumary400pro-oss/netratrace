@@ -49,9 +49,12 @@ app = FastAPI(
 )
 
 app.add_middleware(RateLimitMiddleware, max_requests_per_minute=settings.RATE_LIMIT_REQUESTS_PER_MINUTE)
+_cors_origins = settings.cors_origin_list
+_allow_all = _cors_origins == ["*"]
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=settings.cors_origin_list,
+    allow_origins=[] if _allow_all else _cors_origins,
+    allow_origin_regex=".*" if _allow_all else None,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],

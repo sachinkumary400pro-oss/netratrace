@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: netratrace-tn-police
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: DEBUG
+        value: "false"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: OLLAMA_ENABLED
+        value: "false"
+      - key: ALLOW_PRIVATE_TARGETS
+        value: "false"
+      - key: WEBSITE_LIVE_FETCH_ENABLED
+        value: "true"
+      - key: DATA_DIR
+        value: /app/backend/data
+      - key: DATABASE_URL
+        value: sqlite:////app/backend/data/netratrace.db
+      - key: CORS_ORIGINS
+        value: "*"
